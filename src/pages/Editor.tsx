@@ -129,7 +129,11 @@ export default function EditorPage() {
             <button
               className="btn secondary"
               onClick={() => {
-                if (window.confirm("Discard unsaved changes and close?")) navigate("/");
+                const hasUnsaved =
+                  htmlDirtyRef.current || titleDirty || saveState === "dirty";
+                if (!hasUnsaved || window.confirm("Discard unsaved changes and close?")) {
+                  navigate("/");
+                }
               }}
             >
               Close
