@@ -10,7 +10,9 @@ venv/
 
 # Node
 node_modules/
-frontend/dist/
+dist/
+# The user's global gitignore blocks package.json; keep it tracked here.
+!package.json
 
 # Editors / OS
 .vscode/
